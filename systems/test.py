@@ -25,14 +25,19 @@ def find_twin_primes(primes: list[int]) -> list[tuple[int, int]]:
         if primes[i + 1] - primes[i] == 2
     ]
 
+def sum_of_twin_primes(twin_primes: list[tuple[int, int]]) -> int:
+    """Return the sum of all twin prime pairs."""
+    return sum(sum(pair) for pair in twin_primes)
 
 def main() -> None:
     upper_bound = 50
     primes = sieve_of_eratosthenes(upper_bound)
     twins = find_twin_primes(primes)
+    twin_prime_sum = sum_of_twin_primes(twins)
 
     print(f"Primes up to {upper_bound}: {primes}")
     print(f"Twin primes: {twins}")
+    print(f"Sum of twin primes: {twin_prime_sum}")
 
 
 if __name__ == "__main__":
